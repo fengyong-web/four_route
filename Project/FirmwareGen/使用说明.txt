@@ -1,0 +1,11 @@
+1.解压压缩包，将FirmwareGen文件夹放到工程的Project文件夹下，即与.uvprojx文件处于同级目录
+2.打开工程，做如下设置：
+  (1).点击Options for Target，选择Output选项卡，在Name of Executable中设置输出可执行程序名称，比如回路板可设置为9988，
+      485网卡设置为9961_485等
+  (2).选择User选项卡，在After Build/Rebuild选项中，勾选Run#1和Run#2。
+      Run#1填写如下内容：fromelf --bin -o "$L@L.bin" "#L"
+      Run#2填写如下内容：$PFirmwareGen\GenerateApp.bat $L@L.bin
+3.点击OK按钮保存设置
+4.编译完成后可在FirmwareGen/out目录下看到加入校验以后的输出文件
+
+！！！！！注意：脚本文件的保存路径不能有中文名字
