@@ -2480,6 +2480,7 @@ void MBusClearSensorAlarm(uint8 channel)
         MBusCommunionCommand(0, buff, CMD_BUSM_CLEAR_ALARM, channel);   //clear alarm broadcast command
         OS_Delay(10);
     }
+		
 }
 
 void MBusResetAllSensor(uint8 channel, uint8 addr)
@@ -2496,6 +2497,7 @@ void MBusResetAllSensor(uint8 channel, uint8 addr)
         OS_Delay(8);
     }
     Bus[channel].Cmd = CMD_BUS_PATROL;
+		
 }
 
 void MBusCheckModuType(uint8 addr, uint8 channel)
